@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 """Updates HTML source."""
 
 import argparse
@@ -131,7 +131,7 @@ def update_header_and_footer(path):
         return True
     if not footer_comment_found:
         print((f"  WARNING: no footer comment ({FOOTER_TAG_PREFIX}) found. "
-               "footer will not be updated for {path}."))
+               f"footer will not be updated for {path}."))
 
     if lines == lines_out:  # could be slow
         # No change
@@ -181,7 +181,7 @@ def _process_item_lines(lines):
         if "<figcaption>" in line:
             if "</figcaption>" not in line:
                 print(
-                    "  WARNING - Unclosed or multi-line figcaption found! Not processing"
+                        f"  WARNING - Unclosed or multi-line figcaption found! Not processing. Line: {line}"
                 )
                 return lines
             if caption:
