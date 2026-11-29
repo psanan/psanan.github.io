@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="author" content="Patrick Sanan" />
+    <title>Meta-gaming with Bandido and Jai</title>
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link href="atom.xml" type="application/atom+xml" rel="alternate" title="Atom feed" />
+  </head>
+<body>
+<div>
+<a href="index.html">patricksanan.org</a> | <a href="reports.html">trip reports</a> | <a href="music.html">music</a> | <a href="teaching-and-open-source-software.html">academic</a> | <a href="misc.html">misc.</a> | <a href="Sanan_CV.pdf">CV</a> | <a href="contact.html">contact</a> <span style="float:right;"><a href="atom.xml" rel="alternate">feed</a> <a href="atom.xml" rel="alternate"><img src="images/feed-icon-14x14.png" style="vertical-align:middle" /></a></span>
+</div>
+<h1>Meta-gaming with Bandido and Jai</h1>
+<!--END HEADER -- This line and above can be automatically rewritten!-->
+
+  <p class="publication-date">2026-11-29</p>
+
+  <p>
+    <b>Can you write a Jai program to win Bandido 99% of the time, at
+      interactive speed?</b> Seems like yes. Read on or see the <a href="https://github.com/psanan/jai_bandido">code</a>
+    (<a href="bandido/jai_bandido-0.1.tar.gz">or download a copy hosted here</a>).
+  </p>
+
+  <h2>Games and Metagames</h2>
+
+  <p>
+    <a href="https://en.wikipedia.org/wiki/The_Score_(book)">"The Score" by C.
+      Thi Nguyen</a> was inspiring. (Ignore the misleading subtitle, which I
+    assume an editor slapped on there. It's not a self-help book.) Like a great
+    puzzle, it made me think, deliciously. It validates my love of games, under
+    a broader definition including <a href="reports.html">running and
+      climbing</a>. It makes a strong case for the profundity of these trivial
+    activities: to paraphrase a quote referenced by the book, what would you do
+    if you finally reached heaven or Utopia? You'd get bored and invent games.
+    In some sense it makes me feel that I already spent much of my life in
+    Utopia, which is quite the privilege. It also shows why "real life", for
+    example the economy or education, is not a game. Games work because you get
+    to choose which games you play and when. You can change the rules if it's
+    not fun.
+  </p>
+
+  <p>
+    I like the aspects of programming and problem-solving that feel like a
+    game. If you are good at asking questions, there is power in knowing that
+    progress is always possible because all questions have <i>some</i> kind of
+    answer (even if it's that the question is ill-posed, or required
+    information is unavailable.)
+  </p>
+
+  <p>
+    Let's play a metagame of writing a program to play a game.
+  </p>
+
+  <h2>Bandido</h2>
+
+  <p>
+    Bandido is a cooperative card game, fun for both adults and children. <a
+      href="https://helvetiq.com/ch_en/bandido">Buy it here</a>.
+    <!--
+    href="https://helvetiq.com/media/hexaattachment/products/attachments/bandido_rules_WEB.pdf">Read
+    the rules here</a>. 
+    -->
+    The fun is in figuring out as a group how to win.
+    Consider playing now before I provide any spoilers.
+  </p>
+
+  <p>
+    The game is played with 1x2 aspect ratio cards, like dominos. Each has some
+    of the six possible exits open, 2 on each long edge and one on each short
+    edge.
+  </p>
+
+  <p>
+    The game starts with a single starting card with 5 or 6 open exits. The
+    deck is shuffled and players maintain hands of three cards, alternately
+    placing cards to cover two squares of an implicit grid - you must join at
+    least one open exit of the card played with an open exit on the board. Open
+    exits must be matched with open exits wherever cards are adjacent to one
+    another.
+  </p>
+
+  <p>
+    In this way you build a growing system of tunnels. The players win if they
+    close all exits. They lose if they run out of cards in the deck before
+    doing so.
+  </p>
+
+  <div class="grid-container">
+<div class="grid-item">
+<figure>
+<a href="images/bandido/lucky.jpg">
+<img src="images/bandido/small/lucky.jpg" alt="A lucky early win in Bandido."/>
+</a>
+<figcaption>A lucky early win in Bandido. All exits have been closed!</figcaption>
+</figure>
+</div> <!--grid-item-->
+  </div> <!--grid-container-->
+
+  <p>
+    The rules specify that if no play is possible, a player returns their cards
+    to the bottom of the deck and draws three new ones. It's not specified what
+    happens if players enter an infinite loop of doing this; I'll assume this
+    is a loss.
+  </p>
+
+  <p>
+    The rules specify, somewhat ambiguously, that communication between the
+    players is allowed, but not directly revealing your hand.
+  </p>
+
+  <p>
+    The 69 cards in the deck include 2 or 3 copies of all possible cards with 1
+    to 4 open exits.
+  </p>
+
+  <p>
+    In my experience, players quickly recognize an obvious proxy for progress
+    towards victory: the number of open exits remaining. This starts at 5 or 6
+    and must reach 0 to win. Thus, the most straightforward strategy is to try
+    to reduce this number as rapidly as possible, avoiding playing "bad" cards
+    with many exits when doing so will increase the number of open exits on the
+    board.
+  </p>
+
+  <div class="grid-container">
+<div class="grid-item">
+<figure>
+<a href="images/bandido/naive.jpg">
+<img src="images/bandido/small/naive.jpg" alt="Naive early play in Bandido."/>
+</a>
+<figcaption>A naive early game, before it probably starts to go wrong. Players have likely used up all their 1- and 2-exit cards reducing the number of open exits to 2. Now they will be forced to play 3- and 4-exit cards at isolated locations, meaning the number of open exits will grow quickly!</figcaption>
+</figure>
+</div> <!--grid-item-->
+  </div> <!--grid-container-->
+
+  <p>
+    However, the supply of "good" cards with 1 or 2 exits is low enough that
+    playing purely to reduce the exit count usually leaves you with a small
+    number of isolated open exits, and then being forced into playing a "bad"
+    3- or 4-exit card there, increasing the number of exits rapidly again.
+  </p>
+
+  <p>
+    Players then often figure out that it's worth it to try and get these "bad"
+    cards to cancel each other out, maintaining opportunities to close off 2
+    exits at once with a "bad" card, thus keeping the number of open exits the
+    same or reducing it, while concentrating "good" 1- and 2-exit cards in
+    hand. When the time is right players can "go for the kill" together, using
+    the "good" cards up to close off a small number of remaining open exits.
+  </p>
+
+  <div class="grid-container">
+<div class="grid-item">
+<figure>
+<a href="images/bandido/smarter.jpg">
+<img src="images/bandido/small/smarter.jpg" alt="Smarter early play in Bandido."/>
+</a>
+<figcaption>Perhaps smarter early play, trying to use up 4-exit cards by creating opportunities to play them close together. An isolated exit has been closed off on the right. This might be a smart move to avoid some other undesirable play, since there is a high chance a 1-exit card will eventually have to be played over there.</figcaption>
+</figure>
+</div> <!--grid-item-->
+  </div> <!--grid-container-->
+
+  <p>
+    It's a nicely balanced game, in that initial play often has one wondering
+    if it's possible to win without a lot of luck, and later play has one
+    wondering if it's possible to always win, and how. How essential is
+    coordination? Could you always win even if playing silently? Could you
+    always win with a strategy which ignores what you believe other players to
+    hold in hand?
+  </p>
+
+  <h2>Jai</h2>
+
+  <p>
+    Braid and The Witness are two of my favorite video games. They certainly
+    qualify as art. Beautiful puzzles. Narrative elements which leave you
+    confused enough to eventually understand they weren't the deepest point.
+    Nonlinear, so when you get stuck you can come back.
+  </p>
+
+  <p>
+    As with Bandido, maybe don't spoiler yourself and go play!
+  </p>
+
+  <p>
+    After about a decade, the studio has released a new game, Order of the
+    Sinking Star. I haven't played yet but have tried one of the free web games
+    it licenses and extends, <a href="https://alan.draknek.org/games/puzzlescript/mirrors.php">Mirror
+      Isles</a> (fun!).
+  </p>
+
+  <p>
+    The new game is written in a new programming language. It's officially
+    unnamed but the compiler and file extension are "jai".
+  </p>
+
+  <p>
+    I learned about the language from <a
+      href="https://www.youtube.com/playlist?list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO">this
+      series of YouTube videos</a>, and applied for the beta. This was a few
+    years ago, planning to extend <a href="prism.html">this project</a>, though
+    that hasn't happened yet.
+  </p>
+
+  <p>
+    The language seemed itself like a game I wanted to play. A compiler is
+    something like a game - it has to run portably and performantly, and to a
+    certain extent make it fun for the user (at least for a new language).
+  </p>
+
+  <p>
+    Like many languages, it builds on what's great about C. I adore C - I loved
+    working with it for many years with <a href="https://petsc.org">PETSc</a>.
+    Its simplicity is powerful. You work with arrays of memory. If you mess
+    that up, there is blessed <a href="https://valgrind.org/">Valgrind</a>. The
+    error messages are understandable. You can step through the code with gdb.
+  </p>
+
+  <p>
+    My love is of course related to some kinds of programming I find
+    fun/interesting enough to care about the details:
+  </p>
+
+  <ul>
+    <li>Parallel numerical computation</li>
+    <li>Real time audio</li>
+    <li>Games (or at least the engines)</li>
+  </ul>
+
+  <p>
+    In these, you are more or less trying to do numerical computations in
+    parallel quickly and predictably. Compute a timestep of a simulation, fill
+    an audio buffer, render a frame. You want it to work predictably on more
+    than one system, but you're doing your tinkering locally in a tight loop.
+    You probably aren't working with that many other people.
+  </p>
+
+  <p>
+    The most interesting feature of the language is its perspective on memory
+    management. This is motivated by the observation that when making games,
+    you can't avoid having to reason about the fact that you're working with
+    linear arrays of bytes in memory, doled out by the operating system and
+    accessed through elaborate cache hierarchies to mitigate the relative
+    slowness of memory access compared to mathematical operations. Thus, you'd
+    like to avoid the work of having to undo the conveniences put in place by
+    approaches, very useful in other situations, which allow you to forget
+    these details.
+  </p>
+
+  <p>
+    The implication here is that for performance, you want control over how
+    memory is allocated and freed, and it should be made easier to do it in
+    efficient patterns. It thus doesn't promote some common approaches like <a
+      href="https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization">RAII</a>,
+    making many heap allocations, or using garbage collection.
+  </p>
+
+  <p>
+    Rather, it promotes the pattern of using custom allocators to allocate
+    memory in large blocks and then quickly advance pointers into these blocks
+    to dole out bits of memory, before later freeing the whole block. The
+    applications mentioned above often give you a logical time to do that
+    freeing.
+  </p>
+
+  <p>
+    The other feature I really appreciate is that the language goes out of its
+    way to allow you to work in a single language. If you have the compiler,
+    you can build the program, without having to know about Make or CMake or
+    the C Preprocessor or C++ Templates or linker command line arguments. There
+    are no incremental builds so at least for this sort of small project it's
+    nice to be able to just <a href="https://github.com/psanan/jai_bandido/blob/main/compile.sh">pass a
+      file to the compiler</a>.
+  </p>
+
+  <p>
+    Metaprogramming is done in the language itself, which is cool. The compiler
+    runs things in the normal language (slower, I believe, relying on byte
+    code) during compilation, which means you can do all kinds of fun things
+    modifying the AST. I honestly find a lot of metaprogramming to be
+    inherently confusing and think that even here it should be used with a lot
+    of care, but the way the language folds in on itself, I believe, is what
+    makes it much easier to have portable memory checking and (probably)
+    profiling, and what makes it quite easy to have the build process be
+    specified as part of the program, not as some extra thing.
+  </p>
+
+  <p>
+    This is, then, no small feature. With the power of much more direct
+    responsibility for memory management comes the need to examine what's
+    happening, and it seems like these metaprogramming features could really
+    shine there.
+  </p>
+
+  <p>
+    More comments after actually trying it are below!
+  </p>
+
+  <h2>Programming Bandido</h2>
+
+  <p>
+    So, what's our metagame?
+  </p>
+
+  <p>
+    We want to have some fun learning this new language, while trying to
+    understand something about Bandido. Concretely,
+  </p>
+
+  <ul>
+    <li>Be able to minimally play the game interactively</li>
+    <li>
+      Have autoplay that is fast enough to make a move recommendation
+      interactively and wins &gt;99% of the time if you blindly follow its
+      suggestions.
+    </li>
+  </ul>
+
+  <p>
+    In doing this, I hope to gain some insight into questions about the game.
+    Are the heuristics players come up with good ones? Can you always win? How
+    useful is communication between the players (the extremes being greedy
+    strategy with no communication, or open hands and one player making all
+    decisions)?
+  </p>
+
+  <p>
+    It seemed more fun to do this without asking AI to do too much for me.
+  </p>
+
+  <p>
+    <a href="https://github.com/psanan/jai_bandido">Here is the resulting
+      code</a>. It's based around a <a href="https://github.com/psanan/jai_bandido/blob/main/game.jai"><code>Game</code>
+      struct</a>.
+  </p>
+
+  <p>
+    The game state is which cells in a 2D infinite grid are occupied, and which
+    of the edges of each occupied cell are open, plus the deck and the players'
+    hands.
+  </p>
+
+  <p>
+    A given state only has a few places you can play cards, next to the
+    "active" exits, so these are stored in a hash table for speed.
+  </p>
+
+  <p>
+    Once played, a card occupies two cells.
+  </p>
+
+  <p>
+    A very simple UI (just printing with bash color codes) draws the board
+    (without retaining information about which cards were played), and lets you
+    cycle through a list of possible moves for the active player.
+  </p>
+
+  <div class="grid-container">
+<div class="grid-item">
+<figure>
+<a href="images/bandido/ui.png">
+<img src="images/bandido/small/ui.png" alt="Bandido drawn in a terminal window with minimal interactive graphics."/>
+</a>
+<figcaption>The minimal UI. Active cells are in green. The new card to play is in pink and starts as the autoplay suggestion. The player can toggle between all available moves and choose one with the keyboard.</figcaption>
+</figure>
+</div> <!--grid-item-->
+  </div> <!--grid-container-->
+
+  <p>
+    A good-enough method for multithreading was to assign each possible move to
+    a separate thread.
+  </p>
+
+  <p>
+    Similarly, a good-enough memory management approach was to allocate a
+    single pool for the evaluation of each top-level move in each thread, and
+    free it once finished with evaluating that move. My initial implementation
+    used many hash tables, but these wasted memory in hot spots in the game
+    evaluation and in the end the only ones that seem convenient are those to
+    keep track of the occupied cells, and the set of cells with active exits.
+    The former might well be more efficient as a fixed-size 2D array, as the
+    board cannot become that large.
+  </p>
+
+  <p>
+    For more, in particular information on how I arrived at the autoplay, see
+    the <a href="https://github.com/psanan/jai_bandido">README</a>.
+  </p>
+
+  <h2>Results and Analysis</h2>
+
+  <p>
+    When playing the two-player game by myself, I can usually win with a
+    strategy informed by my <a
+      href="https://github.com/psanan/jai_bandido#observations-to-inform-heuristics-for-automated-play">personal
+      heuristics</a>. The UI is obviously crude, but as an analysis tool it
+    worked great, especially as the code lets me reload games that the autoplay
+    lost, to see why. This already gave me confidence that despite what new
+    players often suspect, this game should usually be winnable!
+  </p>
+
+  <p>
+    I called things "done" after fiddling with parameters, fixing bugs, and
+    optimizing until I felt I had a 99% effective (with 99% confidence) solver
+    for the 2-player game with the 6-exit start card with some communication
+    between players.
+  </p>
+
+  <p>
+    The good-enough autoplay solver computes a score for each game state
+    obtained after a possible move. It prioritizes depth, only checking the top
+    2 scoring moves for a given game but recursing four levels. This is of
+    course useful to avoid hidden traps. As discussed <a
+      href="https://github.com/psanan/jai_bandido#automated-play">more in the
+      README</a>, a key decision is how to avoid cheating by letting the solver
+    know which cards are about to be drawn. This is done by randomizing the
+    deck. <code>RANDOMIZE_SOME_CARDS</code> mode in the table below seems the
+    most realistic - this is intended to simulate telling your partners how
+    many 1- or 2-exit cards you hold, but no other details.
+    <code>INVARIANT_OPPONENTS_HAND</code> makes things easier by playing
+    open-handed. <code>RANDOMIZE_OPPONENTS_HAND</code> is meant to simulate
+    playing with no communication and makes things harder. Information is
+    hidden in these scenarios by randomizing the deck and (depending on the
+    mode) opponents' hands. Scores computed this way are averaged over
+    <code>Realizations</code> randomizations. With too few of these, the solver
+    can be misled, especially when it doesn't get a good view of nearby losing
+    positions.
+  </p>
+
+  <p>
+    The following table summarizes a few experiments, to show the effect of
+    varying these parameters, and the number of players.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Players</th>
+        <th>Realizations</th>
+        <th>Rerealization Mode</th>
+        <th>Win %</th>
+        <th>99% <a
+            href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Wilson_score_interval">Wilson
+            CI</a></th>
+        <th>Avg Moves/Win</th>
+        <th>Avg Time/Game</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2</td>
+        <td>400</td>
+        <td><code>RANDOMIZE_SOME_CARDS</code></td>
+        <td>99.9% (999/1000)</td>
+        <td>[<b>99.2%</b>, 100.0%]</td>
+        <td>19.9</td>
+        <td>4.21s</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>200</td>
+        <td><code>RANDOMIZE_SOME_CARDS</code></td>
+        <td>99.6% (996/1000)</td>
+        <td>[98.7%, 99.9%]</td>
+        <td>20.6</td>
+        <td>2.10s</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>50</td>
+        <td><code>RANDOMIZE_SOME_CARDS</code></td>
+        <td>99.1% (991/1000)</td>
+        <td>[97.9%, 99.6%]</td>
+        <td>21.2</td>
+        <td>0.57s</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>400</td>
+        <td><code>RANDOMIZE_OPPONENTS_HAND</code></td>
+        <td>99.0% (990/1000)</td>
+        <td>[97.8%, 99.5%]</td>
+        <td>25.8</td>
+        <td>5.05s</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>400</td>
+        <td><code>INVARIANT_OPPONENTS_HAND</code></td>
+        <td>99.9% (4997/5000)</td>
+        <td>[99.8%, 100.0%]</td>
+        <td>18.4</td>
+        <td>3.93s</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>400</td>
+        <td><code>RANDOMIZE_SOME_CARDS</code></td>
+        <td>98.2% (982/1000)</td>
+        <td>[96.8%, 99.0%]</td>
+        <td>26.9</td>
+        <td>5.31s</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>400</td>
+        <td><code>RANDOMIZE_SOME_CARDS</code></td>
+        <td>100.0% (1000/1000)</td>
+        <td>[99.3%, 100.0%]</td>
+        <td>16.4</td>
+        <td>3.29s</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Some observations from the table:
+  </p>
+
+  <ul>
+    <li>
+      We're doing a lot of realizations but reducing it hurts performance.
+      Better using all these game evaluations would be a fun next step (see
+      README in repo for this and other ideas).
+    </li>
+    <li>
+      It may be counterintuitive that the 1-player game looks "harder". My top
+      two theories are that my heuristic was tuned for two players, and at
+      least in the cases where there is some communication, having more cards
+      available across all the players' hands could conceivably give an
+      advantage.
+    </li>
+    <li>
+      There is a significant change with respect to how many players are in the
+      game. This is both because the game should be easier to win with more
+      information, and because my solver is throwing away information that real
+      players would have.
+    </li>
+  </ul>
+
+  <p>
+    I examined the single loss in the base case in the first row. I took care
+    in the code to make things fairly reproducible from a random seed, so the
+    game can be replayed "live". In these cases I was most interested to see if
+    the autoplay was doing something obviously stupid to a reasonable human
+    player like me. Often, it was, almost always of the flavor of creating a
+    difficult or impossible to fill internal void. The solver short circuits on
+    the case (even flagged in the rules) that you can't win with a 1x1 void
+    with tunnels open into it, but there are other cases with 1x2 or bigger
+    voids that are impossible for any card, or at least any remaining card. The
+    loss here was one of these - it chose to leave a 1x2 void with open
+    tunnels, which is very risky. The "avoid U-shaped holes" heuristic is
+    supposed to guard against this. An option, which might violate the spirit
+    of not doing anything which requires rote memorization of the remaining
+    deck, or be very slow, is to add more heuristics or even explicit checks
+    that all remaining openings can actually be satisfied by any card left,
+    short-circuiting the search. The bitter lesson would suggest that really
+    what you should do is just optimize/parallelize and search deeper, though.
+  </p>
+
+  <div class="grid-container">
+<div class="grid-item">
+<figure>
+<a href="images/bandido/unwinnable.jpg">
+<img src="images/bandido/small/unwinnable.jpg" alt="Unwinnable position in Bandido."/>
+</a>
+<figcaption>Some low-hanging fruit for further work is making the solver directly realize that a position like this is unwinnable. Here, there is no possible card to close the exits (as they have 4 exits maximum). In more subtle situations all suitable cards may already be on the board.</figcaption>
+</figure>
+</div> <!--grid-item-->
+  </div> <!--grid-container-->
+
+  <h2>More Thoughts on Bandido</h2>
+
+  <p>
+    Is this as great a game as I thought? Yes! It starts out seeming
+    impossible, but it now seems very winnable with the right strategy. That
+    strategy is something humans can have fun learning and isn't totally
+    trivial, at least as judged by requiring both some insight and some brute
+    force for me to make a reasonable autoplay.
+  </p>
+
+  <h2>More Thoughts on Jai</h2>
+
+  <p>
+    Is it fun to do this kind of programming in this language? Yes!
+  </p>
+
+  <p>
+    It seems to make enough smart choices re syntax and other niceties that I
+    have nothing to say: it felt like a nice, modern language.
+  </p>
+
+  <p>
+    I started thinking in perhaps too much of an Object Oriented way, having a
+    <code>Game</code> and a <code>DrawableGame</code>. Better to just draw
+    games, modulo some pretty unimportant things like caching the bounding box.
+  </p>
+
+  <p>
+    As long as you don't get too crazy with metaprogramming it delivers on its
+    goals of simplicity, with comprehensible error messages.
+  </p>
+
+  <p>
+    The compile time execution and metaprogramming seemed genuinely useful for
+    analysis purposes. My gut feeling is that metaprogramming risks being
+    confusing for things which aren't themselves "meta". It's great for seeing
+    how the "real" program works without cluttering things with instrumentation
+    code as much, but things can get "spooky action at a distance" very quickly
+    when the code that gets compiled is so different from the code you're
+    reading. (My only syntax gripe: why do macros look like
+    <code>normal_methods()</code> and not <code>#like_this()</code>?)
+  </p>
+
+  <p>
+    The built-in memory debugger was very helpful to me. Just passing the
+    output to an LLM was enough to find any memory errors lightning fast.
+  </p>
+
+  <p>
+    Demos include some quite elaborate memory profiling. I didn't succeed in
+    getting the IProf module to work, but achieved my modest profiling goals by
+    using my coding agent to add some temporary, brittle, metaprogramming to
+    profile a few functions enough to find obvious bottlenecks.
+  </p>
+
+  <p>
+    The memory management approach initially seemed like it would be error
+    prone, but with the memory debugger and the flexibility with allocators, I
+    have to say it's living up to the promise of being no more complex than the
+    task at hand.
+  </p>
+
+  <p>
+    Not sure how I feel about "temporary storage". It gives me a bit of a
+    headache to think about. The idea is that by blessing this particular
+    storage as shared, it can be used by libraries that need small amounts of
+    memory, and you can pick a convenient time to free the temporary storage.
+    It makes me uncomfortable that just about anything can allocate memory
+    without me knowing about it. In practice it's supposed to be a small
+    amount, though, so I see the benefit of being able to use an efficient
+    memory management system without having to think about every little twiddly
+    byte.
+  </p>
+
+  <p>
+    It plays quite nicely with coding agents. They had no problem getting
+    usable information from the included documentation, examples, and
+    libraries. I thought it was especially fun to have the AI quickly parse
+    memory reports or whip up some disposable testing or evaluation setup in a
+    subdirectory. Without prompting, it could do things using compile-time
+    modification of the code, e.g. for some quick regression tests. Those are
+    brittle but I left them in the repo for interest.
+  </p>
+
+  <h2>Final Thoughts</h2>
+
+  <p>
+    Would I recommend this kind of meta-game? Yes!
+  </p>
+
+  <p>
+    As with most such ideas it took longer than I would have guessed. But I am
+    happy to have lived for a while in this little contained world of puzzles.
+    Just like other games, you need to decide how much cheating is fun.
+    Sometimes you do want to look up a hint to a puzzle. Sometimes you do want
+    to set up a fast-forward button on your emulator. Sometimes it's fun to
+    type <a
+      href="https://community.simtropolis.com/omnibus/other-games/cheats-in-simcity-2000-r838/">"porntipsguzzardo"</a>.
+    Sometimes you do want the AI to find your bug for you. Sometimes you do
+    want your AI to come up with some theories for you to think about.
+    Sometimes you want to do your own writing, because, like a game, it's a way
+    to live in a little world, to learn about it as you work.
+  </p>
+
+  <p>
+    Maybe I will return for another round of this game sometime, to examine
+    some of my <a href="https://github.com/psanan/jai_bandido#future-ideas">open ideas</a>. I
+    may even see what a frontier AI model comes up with if I ask it to do more
+    of the thinking for me, but only when I understand better why that would be
+    a fun game to play.
+  </p>
+
+<!--START FOOTER -- This line and below can be automatically rewritten!-->
+<div class="footer">
+<hr>
+&copy; 2023-2026 Patrick Sanan
+<span style="float:right;">Made with 🤷 by <a href="https://github.com/psanan/psanan.github.io">editing HTML</a></span>
+</div>
+</body>
+</html>
