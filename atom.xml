@@ -3,46 +3,10 @@
 <title>patricksanan.org</title>
 <link href="https://patricksanan.org/" rel="alternate"/>
 <link href="https://patricksanan.org/atom.xml" rel="self"/>
-<updated>2026-12-14T20:00:00+01:00</updated>
+<updated>2026-11-29T00:00:00Z</updated>
 <author><name>Patrick Sanan</name> </author>
 <id>https://patricksanan.org</id>
 <rights>Copyright 2023-2026 Patrick Sanan</rights>
-<entry>
-<title>100-miles.html</title>
-<link href="https://patricksanan.org/100-miles.html"/>
-<id>https://patricksanan.org/100-miles.html</id>
-<published>2019-09-13T00:00:00Z</published>
-<updated>2019-09-13T00:00:00Z</updated>
-<summary>https://patricksanan.org/100-miles.html</summary>
-<content>https://patricksanan.org/100-miles.html</content>
-</entry>
-<entry>
-<title>adventures-in-keyboarding-part-ii.html</title>
-<link href="https://patricksanan.org/adventures-in-keyboarding-part-ii.html"/>
-<id>https://patricksanan.org/adventures-in-keyboarding-part-ii.html</id>
-<published>2016-03-11T00:00:00Z</published>
-<updated>2016-03-11T00:00:00Z</updated>
-<summary>https://patricksanan.org/adventures-in-keyboarding-part-ii.html</summary>
-<content>https://patricksanan.org/adventures-in-keyboarding-part-ii.html</content>
-</entry>
-<entry>
-<title>adventures-in-keyboarding-part-iii.html</title>
-<link href="https://patricksanan.org/adventures-in-keyboarding-part-iii.html"/>
-<id>https://patricksanan.org/adventures-in-keyboarding-part-iii.html</id>
-<published>2016-12-12T00:00:00Z</published>
-<updated>2016-12-12T00:00:00Z</updated>
-<summary>https://patricksanan.org/adventures-in-keyboarding-part-iii.html</summary>
-<content>https://patricksanan.org/adventures-in-keyboarding-part-iii.html</content>
-</entry>
-<entry>
-<title>adventures-in-keyboarding.html</title>
-<link href="https://patricksanan.org/adventures-in-keyboarding.html"/>
-<id>https://patricksanan.org/adventures-in-keyboarding.html</id>
-<published>2015-07-24T00:00:00Z</published>
-<updated>2015-07-24T00:00:00Z</updated>
-<summary>https://patricksanan.org/adventures-in-keyboarding.html</summary>
-<content>https://patricksanan.org/adventures-in-keyboarding.html</content>
-</entry>
 <entry>
 <title>bandido.html</title>
 <link href="https://patricksanan.org/bandido.html"/>
@@ -62,40 +26,22 @@
 <content>https://patricksanan.org/grauspitz.html</content>
 </entry>
 <entry>
-<title>it-doesnt-work.html</title>
-<link href="https://patricksanan.org/it-doesnt-work.html"/>
-<id>https://patricksanan.org/it-doesnt-work.html</id>
-<published>2019-07-05T00:00:00Z</published>
-<updated>2019-07-05T00:00:00Z</updated>
-<summary>https://patricksanan.org/it-doesnt-work.html</summary>
-<content>https://patricksanan.org/it-doesnt-work.html</content>
+<title>tunes-2025.html</title>
+<link href="https://patricksanan.org/tunes-2025.html"/>
+<id>https://patricksanan.org/tunes-2025.html</id>
+<published>2026-01-01T00:00:00Z</published>
+<updated>2026-01-01T00:00:00Z</updated>
+<summary>https://patricksanan.org/tunes-2025.html</summary>
+<content>https://patricksanan.org/tunes-2025.html</content>
 </entry>
 <entry>
-<title>lake-zueri-100.html</title>
-<link href="https://patricksanan.org/lake-zueri-100.html"/>
-<id>https://patricksanan.org/lake-zueri-100.html</id>
-<published>2025-03-29T00:00:00Z</published>
-<updated>2025-03-29T00:00:00Z</updated>
-<summary>https://patricksanan.org/lake-zueri-100.html</summary>
-<content>https://patricksanan.org/lake-zueri-100.html</content>
-</entry>
-<entry>
-<title>mozart-ultra.html</title>
-<link href="https://patricksanan.org/mozart-ultra.html"/>
-<id>https://patricksanan.org/mozart-ultra.html</id>
-<published>2024-06-01T00:00:00Z</published>
-<updated>2024-06-01T00:00:00Z</updated>
-<summary>https://patricksanan.org/mozart-ultra.html</summary>
-<content>https://patricksanan.org/mozart-ultra.html</content>
-</entry>
-<entry>
-<title>obwaldner-hoehenweg-loop.html</title>
-<link href="https://patricksanan.org/obwaldner-hoehenweg-loop.html"/>
-<id>https://patricksanan.org/obwaldner-hoehenweg-loop.html</id>
-<published>2020-09-13T00:00:00Z</published>
-<updated>2020-09-13T00:00:00Z</updated>
-<summary>https://patricksanan.org/obwaldner-hoehenweg-loop.html</summary>
-<content>https://patricksanan.org/obwaldner-hoehenweg-loop.html</content>
+<title>time.html</title>
+<link href="https://patricksanan.org/time.html"/>
+<id>https://patricksanan.org/time.html</id>
+<published>2025-11-29T00:00:00Z</published>
+<updated>2025-11-29T00:00:00Z</updated>
+<summary>https://patricksanan.org/time.html</summary>
+<content>https://patricksanan.org/time.html</content>
 </entry>
 <entry>
 <title>prism.html</title>
@@ -107,6 +53,15 @@
 <content>https://patricksanan.org/prism.html</content>
 </entry>
 <entry>
+<title>swiss-german-english-guide.html</title>
+<link href="https://patricksanan.org/swiss-german-english-guide.html"/>
+<id>https://patricksanan.org/swiss-german-english-guide.html</id>
+<published>2025-11-08T00:00:00Z</published>
+<updated>2025-11-13T00:00:00Z</updated>
+<summary>https://patricksanan.org/swiss-german-english-guide.html</summary>
+<content>https://patricksanan.org/swiss-german-english-guide.html</content>
+</entry>
+<entry>
 <title>ringelspitz.html</title>
 <link href="https://patricksanan.org/ringelspitz.html"/>
 <id>https://patricksanan.org/ringelspitz.html</id>
@@ -116,13 +71,40 @@
 <content>https://patricksanan.org/ringelspitz.html</content>
 </entry>
 <entry>
-<title>swiss-alps-100k.html</title>
-<link href="https://patricksanan.org/swiss-alps-100k.html"/>
-<id>https://patricksanan.org/swiss-alps-100k.html</id>
-<published>2019-08-17T00:00:00Z</published>
-<updated>2019-08-17T00:00:00Z</updated>
-<summary>https://patricksanan.org/swiss-alps-100k.html</summary>
-<content>https://patricksanan.org/swiss-alps-100k.html</content>
+<title>lake-zueri-100.html</title>
+<link href="https://patricksanan.org/lake-zueri-100.html"/>
+<id>https://patricksanan.org/lake-zueri-100.html</id>
+<published>2025-03-29T00:00:00Z</published>
+<updated>2025-03-29T00:00:00Z</updated>
+<summary>https://patricksanan.org/lake-zueri-100.html</summary>
+<content>https://patricksanan.org/lake-zueri-100.html</content>
+</entry>
+<entry>
+<title>tunes-2024.html</title>
+<link href="https://patricksanan.org/tunes-2024.html"/>
+<id>https://patricksanan.org/tunes-2024.html</id>
+<published>2025-01-03T00:00:00Z</published>
+<updated>2025-01-03T00:00:00Z</updated>
+<summary>https://patricksanan.org/tunes-2024.html</summary>
+<content>https://patricksanan.org/tunes-2024.html</content>
+</entry>
+<entry>
+<title>vrenelisgaertli.html</title>
+<link href="https://patricksanan.org/vrenelisgaertli.html"/>
+<id>https://patricksanan.org/vrenelisgaertli.html</id>
+<published>2024-08-10T00:00:00Z</published>
+<updated>2024-08-10T00:00:00Z</updated>
+<summary>https://patricksanan.org/vrenelisgaertli.html</summary>
+<content>https://patricksanan.org/vrenelisgaertli.html</content>
+</entry>
+<entry>
+<title>mozart-ultra.html</title>
+<link href="https://patricksanan.org/mozart-ultra.html"/>
+<id>https://patricksanan.org/mozart-ultra.html</id>
+<published>2024-06-01T00:00:00Z</published>
+<updated>2024-06-01T00:00:00Z</updated>
+<summary>https://patricksanan.org/mozart-ultra.html</summary>
+<content>https://patricksanan.org/mozart-ultra.html</content>
 </entry>
 <entry>
 <title>swiss-cantonal-highpoints.html</title>
@@ -134,13 +116,31 @@
 <content>https://patricksanan.org/swiss-cantonal-highpoints.html</content>
 </entry>
 <entry>
-<title>swiss-canyon-trail-105k-2019.html</title>
-<link href="https://patricksanan.org/swiss-canyon-trail-105k-2019.html"/>
-<id>https://patricksanan.org/swiss-canyon-trail-105k-2019.html</id>
-<published>2019-06-10T00:00:00Z</published>
-<updated>2019-06-10T00:00:00Z</updated>
-<summary>https://patricksanan.org/swiss-canyon-trail-105k-2019.html</summary>
-<content>https://patricksanan.org/swiss-canyon-trail-105k-2019.html</content>
+<title>utmr-dnf.html</title>
+<link href="https://patricksanan.org/utmr-dnf.html"/>
+<id>https://patricksanan.org/utmr-dnf.html</id>
+<published>2023-09-07T00:00:00Z</published>
+<updated>2023-09-07T00:00:00Z</updated>
+<summary>https://patricksanan.org/utmr-dnf.html</summary>
+<content>https://patricksanan.org/utmr-dnf.html</content>
+</entry>
+<entry>
+<title>tunes-2023.html</title>
+<link href="https://patricksanan.org/tunes-2023.html"/>
+<id>https://patricksanan.org/tunes-2023.html</id>
+<published>2023-01-12T00:00:00Z</published>
+<updated>2023-01-12T00:00:00Z</updated>
+<summary>https://patricksanan.org/tunes-2023.html</summary>
+<content>https://patricksanan.org/tunes-2023.html</content>
+</entry>
+<entry>
+<title>utmb.html</title>
+<link href="https://patricksanan.org/utmb.html"/>
+<id>https://patricksanan.org/utmb.html</id>
+<published>2022-08-26T00:00:00Z</published>
+<updated>2022-08-26T00:00:00Z</updated>
+<summary>https://patricksanan.org/utmb.html</summary>
+<content>https://patricksanan.org/utmb.html</content>
 </entry>
 <entry>
 <title>swiss-canyon-trail-81k-2022.html</title>
@@ -152,15 +152,6 @@
 <content>https://patricksanan.org/swiss-canyon-trail-81k-2022.html</content>
 </entry>
 <entry>
-<title>swiss-german-english-guide.html</title>
-<link href="https://patricksanan.org/swiss-german-english-guide.html"/>
-<id>https://patricksanan.org/swiss-german-english-guide.html</id>
-<published>2025-11-08T00:00:00Z</published>
-<updated>2025-11-13T00:00:00Z</updated>
-<summary>https://patricksanan.org/swiss-german-english-guide.html</summary>
-<content>https://patricksanan.org/swiss-german-english-guide.html</content>
-</entry>
-<entry>
 <title>tds.html</title>
 <link href="https://patricksanan.org/tds.html"/>
 <id>https://patricksanan.org/tds.html</id>
@@ -168,6 +159,69 @@
 <updated>2021-08-24T00:00:00Z</updated>
 <summary>https://patricksanan.org/tds.html</summary>
 <content>https://patricksanan.org/tds.html</content>
+</entry>
+<entry>
+<title>vda.html</title>
+<link href="https://patricksanan.org/vda.html"/>
+<id>https://patricksanan.org/vda.html</id>
+<published>2021-07-09T00:00:00Z</published>
+<updated>2021-07-09T00:00:00Z</updated>
+<summary>https://patricksanan.org/vda.html</summary>
+<content>https://patricksanan.org/vda.html</content>
+</entry>
+<entry>
+<title>zueri-oberland-hoehenweg.html</title>
+<link href="https://patricksanan.org/zueri-oberland-hoehenweg.html"/>
+<id>https://patricksanan.org/zueri-oberland-hoehenweg.html</id>
+<published>2020-09-13T00:00:00Z</published>
+<updated>2020-09-13T00:00:00Z</updated>
+<summary>https://patricksanan.org/zueri-oberland-hoehenweg.html</summary>
+<content>https://patricksanan.org/zueri-oberland-hoehenweg.html</content>
+</entry>
+<entry>
+<title>obwaldner-hoehenweg-loop.html</title>
+<link href="https://patricksanan.org/obwaldner-hoehenweg-loop.html"/>
+<id>https://patricksanan.org/obwaldner-hoehenweg-loop.html</id>
+<published>2020-09-13T00:00:00Z</published>
+<updated>2020-09-13T00:00:00Z</updated>
+<summary>https://patricksanan.org/obwaldner-hoehenweg-loop.html</summary>
+<content>https://patricksanan.org/obwaldner-hoehenweg-loop.html</content>
+</entry>
+<entry>
+<title>100-miles.html</title>
+<link href="https://patricksanan.org/100-miles.html"/>
+<id>https://patricksanan.org/100-miles.html</id>
+<published>2019-09-13T00:00:00Z</published>
+<updated>2019-09-13T00:00:00Z</updated>
+<summary>https://patricksanan.org/100-miles.html</summary>
+<content>https://patricksanan.org/100-miles.html</content>
+</entry>
+<entry>
+<title>swiss-alps-100k.html</title>
+<link href="https://patricksanan.org/swiss-alps-100k.html"/>
+<id>https://patricksanan.org/swiss-alps-100k.html</id>
+<published>2019-08-17T00:00:00Z</published>
+<updated>2019-08-17T00:00:00Z</updated>
+<summary>https://patricksanan.org/swiss-alps-100k.html</summary>
+<content>https://patricksanan.org/swiss-alps-100k.html</content>
+</entry>
+<entry>
+<title>it-doesnt-work.html</title>
+<link href="https://patricksanan.org/it-doesnt-work.html"/>
+<id>https://patricksanan.org/it-doesnt-work.html</id>
+<published>2019-07-05T00:00:00Z</published>
+<updated>2019-07-05T00:00:00Z</updated>
+<summary>https://patricksanan.org/it-doesnt-work.html</summary>
+<content>https://patricksanan.org/it-doesnt-work.html</content>
+</entry>
+<entry>
+<title>swiss-canyon-trail-105k-2019.html</title>
+<link href="https://patricksanan.org/swiss-canyon-trail-105k-2019.html"/>
+<id>https://patricksanan.org/swiss-canyon-trail-105k-2019.html</id>
+<published>2019-06-10T00:00:00Z</published>
+<updated>2019-06-10T00:00:00Z</updated>
+<summary>https://patricksanan.org/swiss-canyon-trail-105k-2019.html</summary>
+<content>https://patricksanan.org/swiss-canyon-trail-105k-2019.html</content>
 </entry>
 <entry>
 <title>the-7-churfirsten.html</title>
@@ -188,15 +242,6 @@
 <content>https://patricksanan.org/the-century-playlist.html</content>
 </entry>
 <entry>
-<title>time.html</title>
-<link href="https://patricksanan.org/time.html"/>
-<id>https://patricksanan.org/time.html</id>
-<published>2025-11-29T00:00:00Z</published>
-<updated>2025-11-29T00:00:00Z</updated>
-<summary>https://patricksanan.org/time.html</summary>
-<content>https://patricksanan.org/time.html</content>
-</entry>
-<entry>
 <title>transalp-2-lago-2-see-120k-in-a-day.html</title>
 <link href="https://patricksanan.org/transalp-2-lago-2-see-120k-in-a-day.html"/>
 <id>https://patricksanan.org/transalp-2-lago-2-see-120k-in-a-day.html</id>
@@ -206,75 +251,30 @@
 <content>https://patricksanan.org/transalp-2-lago-2-see-120k-in-a-day.html</content>
 </entry>
 <entry>
-<title>tunes-2023.html</title>
-<link href="https://patricksanan.org/tunes-2023.html"/>
-<id>https://patricksanan.org/tunes-2023.html</id>
-<published>2023-01-12T00:00:00Z</published>
-<updated>2023-01-12T00:00:00Z</updated>
-<summary>https://patricksanan.org/tunes-2023.html</summary>
-<content>https://patricksanan.org/tunes-2023.html</content>
+<title>adventures-in-keyboarding-part-iii.html</title>
+<link href="https://patricksanan.org/adventures-in-keyboarding-part-iii.html"/>
+<id>https://patricksanan.org/adventures-in-keyboarding-part-iii.html</id>
+<published>2016-12-12T00:00:00Z</published>
+<updated>2016-12-12T00:00:00Z</updated>
+<summary>https://patricksanan.org/adventures-in-keyboarding-part-iii.html</summary>
+<content>https://patricksanan.org/adventures-in-keyboarding-part-iii.html</content>
 </entry>
 <entry>
-<title>tunes-2024.html</title>
-<link href="https://patricksanan.org/tunes-2024.html"/>
-<id>https://patricksanan.org/tunes-2024.html</id>
-<published>2025-01-03T00:00:00Z</published>
-<updated>2025-01-03T00:00:00Z</updated>
-<summary>https://patricksanan.org/tunes-2024.html</summary>
-<content>https://patricksanan.org/tunes-2024.html</content>
+<title>adventures-in-keyboarding-part-ii.html</title>
+<link href="https://patricksanan.org/adventures-in-keyboarding-part-ii.html"/>
+<id>https://patricksanan.org/adventures-in-keyboarding-part-ii.html</id>
+<published>2016-03-11T00:00:00Z</published>
+<updated>2016-03-11T00:00:00Z</updated>
+<summary>https://patricksanan.org/adventures-in-keyboarding-part-ii.html</summary>
+<content>https://patricksanan.org/adventures-in-keyboarding-part-ii.html</content>
 </entry>
 <entry>
-<title>tunes-2025.html</title>
-<link href="https://patricksanan.org/tunes-2025.html"/>
-<id>https://patricksanan.org/tunes-2025.html</id>
-<published>2026-01-01T00:00:00Z</published>
-<updated>2026-01-01T00:00:00Z</updated>
-<summary>https://patricksanan.org/tunes-2025.html</summary>
-<content>https://patricksanan.org/tunes-2025.html</content>
-</entry>
-<entry>
-<title>utmb.html</title>
-<link href="https://patricksanan.org/utmb.html"/>
-<id>https://patricksanan.org/utmb.html</id>
-<published>2022-08-26T00:00:00Z</published>
-<updated>2022-08-26T00:00:00Z</updated>
-<summary>https://patricksanan.org/utmb.html</summary>
-<content>https://patricksanan.org/utmb.html</content>
-</entry>
-<entry>
-<title>utmr-dnf.html</title>
-<link href="https://patricksanan.org/utmr-dnf.html"/>
-<id>https://patricksanan.org/utmr-dnf.html</id>
-<published>2023-09-07T00:00:00Z</published>
-<updated>2023-09-07T00:00:00Z</updated>
-<summary>https://patricksanan.org/utmr-dnf.html</summary>
-<content>https://patricksanan.org/utmr-dnf.html</content>
-</entry>
-<entry>
-<title>vda.html</title>
-<link href="https://patricksanan.org/vda.html"/>
-<id>https://patricksanan.org/vda.html</id>
-<published>2021-07-09T00:00:00Z</published>
-<updated>2021-07-09T00:00:00Z</updated>
-<summary>https://patricksanan.org/vda.html</summary>
-<content>https://patricksanan.org/vda.html</content>
-</entry>
-<entry>
-<title>vrenelisgaertli.html</title>
-<link href="https://patricksanan.org/vrenelisgaertli.html"/>
-<id>https://patricksanan.org/vrenelisgaertli.html</id>
-<published>2024-08-10T00:00:00Z</published>
-<updated>2024-08-10T00:00:00Z</updated>
-<summary>https://patricksanan.org/vrenelisgaertli.html</summary>
-<content>https://patricksanan.org/vrenelisgaertli.html</content>
-</entry>
-<entry>
-<title>zueri-oberland-hoehenweg.html</title>
-<link href="https://patricksanan.org/zueri-oberland-hoehenweg.html"/>
-<id>https://patricksanan.org/zueri-oberland-hoehenweg.html</id>
-<published>2020-09-13T00:00:00Z</published>
-<updated>2020-09-13T00:00:00Z</updated>
-<summary>https://patricksanan.org/zueri-oberland-hoehenweg.html</summary>
-<content>https://patricksanan.org/zueri-oberland-hoehenweg.html</content>
+<title>adventures-in-keyboarding.html</title>
+<link href="https://patricksanan.org/adventures-in-keyboarding.html"/>
+<id>https://patricksanan.org/adventures-in-keyboarding.html</id>
+<published>2015-07-24T00:00:00Z</published>
+<updated>2015-07-24T00:00:00Z</updated>
+<summary>https://patricksanan.org/adventures-in-keyboarding.html</summary>
+<content>https://patricksanan.org/adventures-in-keyboarding.html</content>
 </entry>
 </feed>
