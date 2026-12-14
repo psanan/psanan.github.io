@@ -44,9 +44,9 @@ def _feed_header():
     lines.append('<?xml version="1.0" encoding="utf-8"?>\n')
     lines.append('<feed xmlns="http://www.w3.org/2005/Atom">\n')
     lines.append('<title>patricksanan.org</title>\n')
-    lines.append('<link href="https://patricksanan.org/" ref="alternate"/>\n')
+    lines.append('<link href="https://patricksanan.org/" rel="alternate"/>\n')
     lines.append(
-        '<link href="https://patricksanan.org/feeds/all.atom.xml" rel="self"/>\n'
+        '<link href="https://patricksanan.org/atom.xml" rel="self"/>\n'
     )
     lines.append(f'<updated>{datetime_string}</updated>\n')
     lines.append('<author><name>Patrick Sanan</name> </author>\n')
@@ -66,10 +66,10 @@ def _feed_entry(filename, publication_datetime, updated_datetime=None):
     lines.append(f'<title>{title}</title>\n')
     lines.append(f'<link href="https://patricksanan.org/{filename}"/>\n')
     lines.append(
-        f'<id>https://patricksanan.org/{filename}</id>\n')  # bad practice!
-    lines.append(f'<published>{publication_datetime}</published>\n')
+        f'<id>https://patricksanan.org/{filename}</id>\n')
+    lines.append(f'<published>{publication_datetime}T00:00:00Z</published>\n')
     if updated_datetime is not None:
-        lines.append(f'<updated>{updated_datetime}</updated>\n')
+        lines.append(f'<updated>{updated_datetime}T00:00:00Z</updated>\n')
     lines.append(f'<summary>https://patricksanan.org/{filename}</summary>\n')
     lines.append(f'<content>https://patricksanan.org/{filename}</content>\n'
                 )  # actual content would be better
