@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Generate a feed from HTML files."""
 
-import datetime
 import os
 import re
 
@@ -32,14 +31,8 @@ def _scrape_html(path):
     return publication_date, updated_date
 
 
-def _feed_header():
+def _feed_header(updated_date):
     lines = []
-
-    # Truncate to the nearest hour for privacy reasons,
-    # and to avoid complications with git status when deploying
-    # via a Git-based approach (e.g. Github pages).
-    datetime_string = datetime.datetime.now().astimezone().replace(
-        minute=0,second=0,microsecond=0).isoformat()
 
     lines.append('<?xml version="1.0" encoding="utf-8"?>\n')
     lines.append('<feed xmlns="http://www.w3.org/2005/Atom">\n')
@@ -48,7 +41,7 @@ def _feed_header():
     lines.append(
         '<link href="https://patricksanan.org/atom.xml" rel="self"/>\n'
     )
-    lines.append(f'<updated>{datetime_string}</updated>\n')
+    lines.append(f'<updated>{updated_date}T00:00:00Z</updated>\n')
     lines.append('<author><name>Patrick Sanan</name> </author>\n')
     lines.append('<id>https://patricksanan.org</id>\n')
     lines.append(f'<rights>{utils.copyright_string(html=False)}</rights>\n')
@@ -78,9 +71,7 @@ def _feed_entry(filename, publication_datetime, updated_datetime=None):
 
 
 def _generate_feed():
-    feed_lines = _feed_header()
-
-    # In alphabetical order, but reverse chronological by publication date might be nice
+    entries = []
     for filename in sorted(
         [f for f in os.listdir(SITE_DIRECTORY) if f.endswith(".html")]):
         path = os.path.join(SITE_DIRECTORY, filename)
@@ -91,8 +82,14 @@ def _generate_feed():
         print(f"  {filename} published: {publication_date} updated: {updated_date}")
 
         if publication_date is not None:
-            feed_lines.extend(
-                _feed_entry(filename, publication_date, updated_date))
+            entries.append((filename, publication_date, updated_date))
+
+    entries.sort(key=lambda e: (e[1], e[2], e[0]), reverse=True)
+    feed_updated = max(e[2] for e in entries)
+
+    feed_lines = _feed_header(feed_updated)
+    for filename, publication_date, updated_date in entries:
+        feed_lines.extend(_feed_entry(filename, publication_date, updated_date))
     feed_lines.extend(_feed_footer())
     with open(FEED_PATH, "w", encoding="utf-8") as feed_file:
         feed_file.writelines(feed_lines)
