@@ -9,8 +9,6 @@ if [ $return_value -ne 0 ]; then
 else
 
 printf -- "Updating feed\n"
-# This may update a timestamp and thus require an additional commit before
-# deployment. We prefer not to make git commits programmatically.
 python3 scripts/feed_update.py
 
 if [ -n "$(git status -s)" ]; then
